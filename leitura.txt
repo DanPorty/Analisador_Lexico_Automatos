@@ -1,0 +1,6 @@
+PROGRAM Exemplo ;
+BEGIN
+  x := 10 ;
+  WRITELN x ) ;
+  y := ;
+END .
