@@ -4,6 +4,7 @@ class AnalisadorSintatico:
         self.tokens = tokens
         self.pos = 0
         self.erros = []
+        self.variaveis_declaradas = []
 
     #retorna token atual
     def token_atual(self):
@@ -53,9 +54,56 @@ class AnalisadorSintatico:
 
     #regra: begin ... end
     def bloco(self):
+        self.declaracoes()
         self.consumir(valor_esperado="BEGIN")
         self.lista_comandos()
         self.consumir(valor_esperado="END")
+
+    def declaracoes(self):
+        token = self.token_atual()
+
+        if token and token[0].upper() == "VAR":
+            self.consumir(valor_esperado="VAR")
+
+            while True:
+                token = self.token_atual()
+
+                if not token or token[2] != "Variável/Identificador":
+                    break
+
+                self.declaracao_variavel()
+
+    def declaracao_variavel(self):
+        token_variavel = self.token_atual()
+        nome_variavel = token_variavel[0]
+        linha_variavel = token_variavel[1]
+
+        self.consumir(tipo_esperado="Variável/Identificador")
+        self.consumir(valor_esperado=":")
+
+        token = self.token_atual()
+        tipo_variavel = None
+
+        if token and token[0].upper() in ["INTEGER", "REAL", "BOOLEAN"]:
+            tipo_variavel = token[0].upper()
+            self.pos += 1
+        else:
+            if token:
+                self.erros.append(
+                    f"Linha {token[1]}: Tipo de variável inválido '{token[0]}'"
+                )
+                self.pos += 1
+            else:
+                self.erros.append(
+                    "Erro Sintático [Fim do arquivo]: Esperado um tipo de variável"
+                )
+
+        self.consumir(valor_esperado=";")
+
+        if tipo_variavel:
+            self.variaveis_declaradas.append(
+                (nome_variavel, tipo_variavel, linha_variavel)
+            )
 
     #regra: lista de comandos
     def lista_comandos(self):

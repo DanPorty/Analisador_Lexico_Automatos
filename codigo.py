@@ -10,7 +10,8 @@ LISTA_RESERVADOS = [
     "IF", "INLINE", "KEYPRESSED", "LENGTH", "LO", "UNTIL",
     "PARAMCOUNT", "PARAMSTR", "SIZEOF",
     "MAXAVAIL", "MEAAVIL", "MOVE",
-    "FREEMEM", "FILLCHAR", "FOR"
+    "FREEMEM", "FILLCHAR", "FOR",
+    "VAR", "INTEGER", "REAL", "BOOLEAN"
 ]
 
 #pega tipo do caractere

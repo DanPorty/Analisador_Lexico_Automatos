@@ -1,6 +1,10 @@
-PROGRAM Exemplo ;
+PROGRAM Exemplo;
+
+VAR
+    idade: INTEGER;
+    altura: REAL;
+    aprovado: BOOLEAN;
+
 BEGIN
-  x := 10 ;
-  WRITELN x ) ;
-  y := ;
-END .
+    idade := 20;
+END.
